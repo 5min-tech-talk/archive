@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>HTTP vs SSE vs WebSocket AI Streaming</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 1100px;
+            margin: 32px auto;
+            padding: 0 16px;
+            color: #0f172a;
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px 12px;
+            font-size: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #runBtn {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        #runBtn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        #stopBtn {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        #stopBtn:disabled {
+            background: #e2e8f0;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 16px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card.highlight {
+            border: 2px solid #2563eb;
+            background: #f8fbff;
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .tag {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .tag.blue {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .tag.amber {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .metrics {
+            font-size: 13px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .metrics b {
+            color: #0f172a;
+        }
+
+        .output {
+            flex: 1;
+            min-height: 180px;
+            padding: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .status-open {
+            color: #d97706;
+            font-weight: 700;
+        }
+
+        .status-closed {
+            color: #16a34a;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>AI 응답 비교: 일반 HTTP vs SSE vs WebSocket</h2>
+    <div class="controls">
+        <input id="prompt" type="text" value="왜 AI 텍스트 스트리밍은 SSE를 쓸까?" />
+        <button id="runBtn">3가지 동시 비교 실행</button>
+        <button id="stopBtn" disabled>중단 / WS 연결 닫기</button>
+    </div>
+
+    <div class="grid">
+        <!-- 1. 일반 HTTP -->
+        <div class="card">
+            <h3>1. 일반 HTTP POST</h3>
+            <div class="tags">
+                <span class="tag">200 OK</span>
+                <span class="tag">Header 인증</span>
+                <span class="tag">완료 후 일괄 응답</span>
+            </div>
+            <div class="metrics">
+                TTFT (첫 글자): <b id="sync-ttft">-</b><br />
+                총 소요 시간: <b id="sync-total">-</b><br />
+                연결 상태: <span id="sync-state">대기</span>
+            </div>
+            <div id="sync-out" class="output"></div>
+        </div>
+
+        <!-- 2. SSE -->
+        <div class="card highlight">
+            <h3>2. SSE (POST + Stream)</h3>
+            <div class="tags">
+                <span class="tag blue">200 OK (HTTP)</span>
+                <span class="tag blue">Header 인증</span>
+                <span class="tag blue">단기 스트림</span>
+            </div>
+            <div class="metrics">
+                TTFT (첫 글자): <b id="sse-ttft">-</b><br />
+                총 소요 시간: <b id="sse-total">-</b><br />
+                연결 상태: <span id="sse-state">대기</span>
+            </div>
+            <div id="sse-out" class="output"></div>
+        </div>
+
+        <!-- 3. WebSocket -->
+        <div class="card">
+            <h3>3. WebSocket</h3>
+            <div class="tags">
+                <span class="tag amber">101 Switching</span>
+                <span class="tag amber">Query 인증(우회)</span>
+                <span class="tag amber">Stateful 연결 유지</span>
+            </div>
+            <div class="metrics">
+                TTFT (첫 글자): <b id="ws-ttft">-</b><br />
+                총 소요 시간: <b id="ws-total">-</b><br />
+                연결 상태: <span id="ws-state">대기</span>
+            </div>
+            <div id="ws-out" class="output"></div>
+        </div>
+    </div>
+
+    <script>
+        const TOKEN = "demo-secret-token";
+        const $ = (id) => document.getElementById(id);
+        const fmt = (ms) => `${(ms / 1000).toFixed(2)}초`;
+
+        let abortController = null;
+        let activeWs = null;
+
+        function resetUI() {
+            for (const p of ["sync", "sse", "ws"]) {
+                $(`${p}-ttft`).textContent = "측정 중...";
+                $(`${p}-total`).textContent = "측정 중...";
+                $(`${p}-state`).textContent = "요청 중";
+                $(`${p}-state`).className = "";
+                $(`${p}-out`).textContent = "";
+            }
+            $("sync-out").textContent = "생성 완료까지 대기 중...";
+        }
+
+        // 1. 일반 HTTP POST
+        async function runSync(prompt, signal) {
+            const start = performance.now();
+            const res = await fetch("/chat-sync", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Authorization: `Bearer ${TOKEN}` },
+                body: JSON.stringify({ prompt }),
+                signal,
+            });
+            const data = await res.json();
+            const elapsed = performance.now() - start;
+
+            $("sync-ttft").textContent = fmt(elapsed);
+            $("sync-total").textContent = fmt(elapsed);
+            $("sync-out").textContent = data.reply;
+            $("sync-state").textContent = "완료 후 연결 종료";
+            $("sync-state").className = "status-closed";
+        }
+
+        // 2. SSE (POST + ReadableStream)
+        async function runSSE(prompt, signal) {
+            const start = performance.now();
+            let firstToken = false;
+
+            const res = await fetch("/chat-sse", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Authorization: `Bearer ${TOKEN}` },
+                body: JSON.stringify({ prompt }),
+                signal,
+            });
+
+            const reader = res.body.getReader();
+            const decoder = new TextDecoder("utf-8");
+            let buffer = "";
+
+            while (true) {
+                const { value, done } = await reader.read();
+                if (done) break;
+                buffer += decoder.decode(value, { stream: true });
+                const events = buffer.split("\n\n");
+                buffer = events.pop();
+
+                for (const ev of events) {
+                    const line = ev.trim();
+                    if (!line.startsWith("data:")) continue;
+                    const payload = line.slice(5).trim();
+                    if (payload === "[DONE]") {
+                        $("sse-total").textContent = fmt(performance.now() - start);
+                        $("sse-state").textContent = "완료 후 깔끔하게 종료";
+                        $("sse-state").className = "status-closed";
+                        return;
+                    }
+                    if (!firstToken) {
+                        firstToken = true;
+                        $("sse-ttft").textContent = fmt(performance.now() - start);
+                    }
+                    $("sse-out").textContent += JSON.parse(payload).token;
+                }
+            }
+        }
+
+        // 3. WebSocket
+        function runWS(prompt) {
+            return new Promise((resolve, reject) => {
+                const start = performance.now();
+                let firstToken = false;
+
+                if (activeWs) activeWs.close();
+                const proto = location.protocol === "https:" ? "wss" : "ws";
+                // 브라우저는 WebSocket 핸드셰이크에 Authorization 헤더를 못 넣어 쿼리스트링 사용
+                const ws = new WebSocket(`${proto}://${location.host}/ws?token=${TOKEN}`);
+                activeWs = ws;
+
+                ws.onopen = () => {
+                    $("ws-state").textContent = "연결됨 (Stateful)";
+                    ws.send(JSON.stringify({ prompt }));
+                };
+
+                ws.onmessage = (event) => {
+                    const msg = JSON.parse(event.data);
+                    if (msg.done) {
+                        $("ws-total").textContent = fmt(performance.now() - start);
+                        $("ws-state").textContent = "응답 완료 후에도 연결 유지 중!";
+                        $("ws-state").className = "status-open";
+                        resolve();
+                        return;
+                    }
+                    if (!firstToken) {
+                        firstToken = true;
+                        $("ws-ttft").textContent = fmt(performance.now() - start);
+                    }
+                    $("ws-out").textContent += msg.token;
+                };
+
+                ws.onerror = () => reject(new Error("WebSocket 에러"));
+                ws.onclose = () => {
+                    if ($("ws-state").className !== "status-open") {
+                        $("ws-state").textContent = "연결 종료됨";
+                    }
+                };
+            });
+        }
+
+        $("runBtn").addEventListener("click", async () => {
+            const prompt = $("prompt").value.trim();
+            if (!prompt) return;
+
+            resetUI();
+            $("runBtn").disabled = true;
+            $("stopBtn").disabled = false;
+            abortController = new AbortController();
+
+            try {
+                await Promise.all([
+                    runSync(prompt, abortController.signal),
+                    runSSE(prompt, abortController.signal),
+                    runWS(prompt),
+                ]);
+            } catch (err) {
+                if (err.name !== "AbortError") console.error(err);
+            } finally {
+                $("runBtn").disabled = false;
+            }
+        });
+
+        $("stopBtn").addEventListener("click", () => {
+            abortController?.abort();
+            if (activeWs) {
+                activeWs.close();
+                activeWs = null;
+                $("ws-state").textContent = "수동으로 연결 종료함";
+                $("ws-state").className = "status-closed";
+            }
+            $("runBtn").disabled = false;
+            $("stopBtn").disabled = true;
+        });
+    </script>
+</body>
+
+</html>
