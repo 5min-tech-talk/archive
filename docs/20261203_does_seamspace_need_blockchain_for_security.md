@@ -22,7 +22,7 @@
 
 * Putting student records on a blockchain would **not** make Seamspace more secure. Blockchain adds no confidentiality, and anything written on-chain cannot be deleted, which clashes with retention and deletion rules for children's and students' data (COPPA, school contracts under FERPA and state law, GDPR).
 * Blockchain's one idea we can use is **tamper evidence**: each record carries the hash of the one before it. We can get that from our existing database with a **hash-chained audit log** plus an outside "witness", with no blockchain involved.
-* The one place worth a closer look is **certificates and credentials**, which outsiders must be able to verify. Even there, the education standard (Open Badges 3.0) relies on digital signatures, not a blockchain.
+* The one place worth a closer look is **certificates and credentials**, which outsiders must be able to verify. Even there, the common education standard (Open Badges 3.0) relies on digital signatures, not a blockchain.
 
 ---
 
@@ -87,7 +87,7 @@ In one line: Seamspace's real problem is **"who can *see* the records"**, not "w
 
 2. **"Only the hash on-chain" still leaves problems.** The standard workaround is to keep the content in our DB and put only its hash on-chain. But the EDPB treats a hash of personal data as personal data too. A plain (unsalted) hash of a short entry like "feeling down today" can be guessed by hashing likely candidates. A keyed or salted hash, with the key deleted on request, reduces this, but it adds key management. And all we gain is tamper evidence, which Section 3 delivers without a chain.
 
-3. **Decentralization means nothing for us.** In practice, one party writes Seamspace records: our server. If we run every node of a private chain ourselves, we can still rewrite it whenever we want. **It becomes a slow, expensive database.** Public chains add fees and latency, and connecting student data to a public network is far harder to justify.
+3. **Decentralization adds little for us.** In practice, one party writes Seamspace records: our server. If we run every node of a private chain ourselves, we can still rewrite it whenever we want. **It becomes a slow, expensive database.** Public chains add fees and latency, and connecting student data to a public network is far harder to justify.
 
 4. **Key management comes back to the center.** On a blockchain, a lost key cannot be recovered. We cannot hand keys to elementary school students, so our server would hold them. At that point, users must trust our server again, which is exactly where we are today.
 
@@ -110,7 +110,7 @@ Journal text never goes into the log. We only record **who did what, and when**:
 
 ### 3.2 Three steps
 
-![Hash-chained audit log in three steps: insert-only table, nightly chain check, latest hash sent to an outside witness](../assets/20261203_audit_log_flow.svg)
+![Hash-chained audit log in three steps: rows chained by hash, insert-only access, latest hash sent to an outside witness](../assets/20261203_audit_log_flow.svg)
 
 1. **Each row stores the previous row's hash.** `hash = SHA256(prev_hash + body)`. Editing one row breaks every row after it.
 2. **Remove the ability to edit.** The app's DB account gets INSERT on the audit table, but not UPDATE or DELETE.
@@ -131,7 +131,7 @@ def append_audit(actor_id, action, target_id):
     return AuditLog.objects.create(body=body, prev_hash=prev_hash, hash=h)
 ```
 
-In production, add a lock so two rows cannot be appended at the same moment. Verification is one batch job that recomputes the hashes from the first row and compares them.
+In production, add a lock so two rows cannot be appended at the same moment. Verification is one nightly batch job (the "chain check" in the figure) that recomputes the hashes from the first row and compares them.
 
 **The log has the same deletion tension in miniature.** IDs are personal data too (COPPA counts persistent identifiers). So use an internal pseudonymous ID, delete the ID-to-student mapping when a deletion request comes in, and close the log in periods (for example, yearly). An old period can then be dropped under the retention policy while its final hash is kept.
 
@@ -148,13 +148,13 @@ In production, add a lock so two rows cannot be appended at the same moment. Ver
 
 ### 3.4 This is how Certificate Transparency works
 
-This links to the certificates and HTTPS session. **Certificate Transparency (CT)** records publicly trusted TLS certificates in append-only logs (major browsers require it). It uses a Merkle tree, a tree of hashes, so anyone can detect tampering. Browsers check that a certificate was logged, independent monitors audit the logs, and **no blockchain is involved**. Internet-scale security infrastructure already solves tamper evidence this way.
+This connects to the HTTPS certificates from the [deployment talk](./20261104_web_deployment_part1_from_code_to_url.md). **Certificate Transparency (CT)** records publicly trusted TLS certificates in append-only logs (major browsers require it). It uses a Merkle tree, a tree of hashes, so anyone can detect tampering. Browsers check that a certificate was logged, independent monitors audit the logs, and **no blockchain is involved**. Internet-scale security infrastructure already solves tamper evidence this way.
 
 ### 3.5 The one place worth exploring: certificates and credentials
 
 Suppose an education service issues certificates, for example for completing a course. That is the rare kind of data that **outside parties must verify**. There is the issuer (us), the holder, and the verifier (a school or employer), and the verifier wants to check authenticity on its own, not just take our website's word for it.
 
-* **Open Badges 3.0**, the education standard for digital credentials, follows the W3C Verifiable Credentials model and is verified by the **issuer's digital signature**.
+* **Open Badges 3.0**, a widely used education standard for digital credentials, follows the W3C Verifiable Credentials model and is verified by the **issuer's digital signature**.
 * Some vendors add a blockchain layer on top, but the standard does not require one.
 * With a single issuer, there is no need for multi-party consensus. A signature is enough.
 * The verifier still needs our public key, and a revocation list if we ever revoke credentials, so we must host those reliably.
@@ -193,7 +193,7 @@ Suggestion: when designing any credential system, put **Open Badges 3.0 signed c
 ### FAQ
 
 * **Q. Isn't blockchain "unhackable"? Wouldn't it protect our data?**
-  A. It protects the *history* from silent rewrites, not the *content* from being read. A breach of our servers or a stolen account is unaffected, and more copies mean more exposure.
+  A. It protects the *history* from silent rewrites, not the *content* from being read. A breach of our servers or a stolen account is unaffected, and blockchain adds no confidentiality.
 * **Q. What if we encrypt the data and put it on-chain?**
   A. Encrypted data is still personal data, and it can never be removed. If the key leaks or encryption weakens years later, it is exposed forever. Deleting the key ("crypto-shredding") is a possible workaround, and the EDPB lists it as one approach in the EU. In a US school contract, we would still have to explain why undeletable ciphertext counts as deleted.
 * **Q. Why not a private chain like Hyperledger?**
