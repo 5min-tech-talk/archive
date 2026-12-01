@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Hash-chained audit log in three steps: rows chained by hash, insert-only access, latest hash sent to an outside witness">
+<defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59636e"/></marker><marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a7f37"/></marker><marker id="bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d1242f"/></marker></defs>
+<rect x="1" y="1" width="1198" height="378" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<text x="45" y="50" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#1f2328" >A tamper-evident audit log in three steps, no blockchain</text>
+<text x="45" y="78" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#59636e" >Log actions (who did what, when), never the journal content.</text>
+<rect x="45" y="140" width="160" height="100" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<text x="61" y="174" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#1f2328" >App server</text>
+<text x="61" y="200" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#59636e" >writes one row</text>
+<text x="61" y="218" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#59636e" >per action</text>
+<path d="M205 190H311" fill="none" stroke="#59636e" stroke-width="2" marker-end="url(#g)"/>
+<circle cx="258" cy="166" r="12" fill="#59636e"/>
+<text x="258" y="171" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#ffffff" >2</text>
+<text x="258" y="212" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#1f2328" >INSERT only</text>
+<rect x="315" y="104" width="300" height="190" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<circle cx="343" cy="132" r="12" fill="#59636e"/>
+<text x="343" y="137" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#ffffff" >1</text>
+<text x="363" y="138" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#1f2328" >audit_log</text>
+<text x="599" y="137" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#59636e" >rows chained by hash</text>
+<rect x="331" y="156" width="268" height="30" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="343" y="176" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#59636e" >prev</text>
+<text x="376" y="176" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14.5" font-weight="600" fill="#1f2328" >0000</text>
+<text x="470" y="176" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#59636e" >hash</text>
+<text x="504" y="176" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14.5" font-weight="600" fill="#1f2328" >7f2a</text>
+<path d="M518 183 L400 201" fill="none" stroke="#59636e" stroke-width="1.5" marker-end="url(#g)"/>
+<rect x="331" y="202" width="268" height="30" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="343" y="222" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#59636e" >prev</text>
+<text x="376" y="222" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14.5" font-weight="600" fill="#1f2328" >7f2a</text>
+<text x="470" y="222" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#59636e" >hash</text>
+<text x="504" y="222" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14.5" font-weight="600" fill="#1f2328" >c91e</text>
+<path d="M518 229 L400 247" fill="none" stroke="#59636e" stroke-width="1.5" marker-end="url(#g)"/>
+<rect x="331" y="248" width="268" height="30" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="343" y="268" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#59636e" >prev</text>
+<text x="376" y="268" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14.5" font-weight="600" fill="#1f2328" >c91e</text>
+<text x="470" y="268" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#59636e" >hash</text>
+<text x="504" y="268" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14.5" font-weight="600" fill="#1f2328" >5d3a</text>
+<path d="M615 190H721" fill="none" stroke="#59636e" stroke-width="2" marker-end="url(#g)"/>
+<text x="668" y="178" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#1f2328" >every night</text>
+<rect x="725" y="140" width="180" height="100" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<text x="741" y="174" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#1f2328" >Chain check</text>
+<text x="741" y="200" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#59636e" >recompute every hash</text>
+<text x="741" y="218" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#59636e" >from the first row</text>
+<path d="M905 172 C935 172 932 150 961 150" fill="none" stroke="#1a7f37" stroke-width="2" marker-end="url(#ok)"/>
+<text x="934" y="138" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#1a7f37" >valid</text>
+<path d="M905 208 C935 208 932 268 961 268" fill="none" stroke="#d1242f" stroke-width="2" marker-end="url(#bad)"/>
+<text x="926" y="266" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#d1242f" >broken</text>
+<rect x="965" y="96" width="190" height="110" rx="10" fill="#f6fff8" stroke="#1a7f37" stroke-width="2.5"/>
+<circle cx="989" cy="124" r="12" fill="#1a7f37"/>
+<text x="989" y="129" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#ffffff" >3</text>
+<text x="1009" y="130" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#1f2328" >Outside witness</text>
+<text x="981" y="156" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#59636e" >latest hash copied to a</text>
+<text x="981" y="174" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#59636e" >write-locked bucket or</text>
+<text x="981" y="192" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#59636e" >a separate Git repo</text>
+<rect x="965" y="232" width="190" height="72" rx="10" fill="#fff5f5" stroke="#d1242f" stroke-width="2.5"/>
+<text x="981" y="262" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#1f2328" >Alert</text>
+<text x="981" y="284" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#59636e" >tampering detected</text>
+<text x="45" y="358" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#59636e" font-style="italic">Step 3 is the cheap stand-in for blockchain's "everyone keeps a copy": one or two witnesses instead of hundreds of nodes.</text>
+</svg>

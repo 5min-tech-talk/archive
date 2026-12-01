@@ -20,6 +20,7 @@ For learning-note style talks, see the [learning note template](./docs/template_
 | 2026-11-25 | Olivia Lee | Inside the Server: Ports, localhost, and Redis | [🔗](./docs/20261125_inside_the_server_ports_localhost_redis.md) | - |
 | 2026-11-25 | Sujee Cho | Dissecting Python `dict` & The Two Faces of Hash | [🔗](./docs/20261125_dissecting_python_dict_the_two_faces_of_hash.md) | [example1](./examples/20261125_01_realworld_hash_demo.py), [example2](./examples/20261125_02_mini_hash_table.py) |
 | 2026-12-02 | Sujee Cho | Real-Time Communication Landscape and AI Streaming | [🔗](./docs/20261202_real_time_communication_landscape_and_ai_streaming.md) | [example](./examples/20261202_ai_sse_demo/) |
+| 2026-12-03 | Olivia Lee | When Do We Need Blockchain? | [🔗](./docs/20261203_when_do_we_need_blockchain.md) | - |
 
 ---
 
