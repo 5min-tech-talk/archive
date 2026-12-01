@@ -20,15 +20,15 @@
 
 ## 1. TL;DR
 
-* Putting student records on a blockchain would **not** make Seamspace more secure. It would spread copies of sensitive data across more places and clash with the deletion duties of child and student privacy law (COPPA, FERPA, GDPR).
+* Putting student records on a blockchain would **not** make Seamspace more secure. Blockchain adds no confidentiality, and anything written on-chain cannot be deleted, which clashes with retention and deletion rules for children's and students' data (COPPA, school contracts under FERPA and state law, GDPR).
 * Blockchain's one idea we can use is **tamper evidence**: each record carries the hash of the one before it. We can get that from our existing database with a **hash-chained audit log** plus an outside "witness", with no blockchain involved.
-* The one place worth a closer look is the planned **SEL certification**, which outsiders must be able to verify. Even there, the education standard (Open Badges 3.0) relies on digital signatures, not a blockchain.
+* The one place worth a closer look is **certificates and credentials**, which outsiders must be able to verify. Even there, the education standard (Open Badges 3.0) relies on digital signatures, not a blockchain.
 
 ---
 
 ## 2. Problem & Background
 
-Blockchain came up in a recent dev team discussion as a possible way to strengthen Seamspace's security. Before spending time on it, we need to ask two questions. What does blockchain actually guarantee? And are those guarantees the ones we need?
+Blockchain is often suggested as a way to strengthen the security of services that hold sensitive data. This talk tests that idea on Seamspace, an edtech journaling service. Before spending time on it, we need to ask two questions. What does blockchain actually guarantee? And are those guarantees the ones we need?
 
 ### 2.1 What blockchain actually guarantees
 
@@ -37,15 +37,15 @@ Blockchain combines two ideas. Picture the **guestbook** at the front desk of ou
 1. **Hash chain: every page records the fingerprint (hash) of the page before it.**
    Secretly edit page 3, and page 3's fingerprint changes. It no longer matches the "previous fingerprint" written on page 4, so the edit is detected. This **does not prevent** edits; it only makes them **visible**. It is the same SHA-256 "cryptographic face of hash" from Sujee's [Python `dict` talk](./20261125_dissecting_python_dict_the_two_faces_of_hash.md).
 2. **Distributed consensus: many buildings each keep a copy of the guestbook.**
-   Even if someone rewrites every page from page 3 onward, their copy no longer matches everyone else's. A new page is only added when a majority agrees.
+   Even if someone rewrites every page from page 3 onward, their copy no longer matches everyone else's. A new page is only added when the network accepts it under its consensus rules.
 
 ```mermaid
 flowchart LR
     P1["Page 1<br/>prev: 0000<br/>Teacher A opened alert<br/>hash: 7f2a"] --> P2["Page 2<br/>prev: 7f2a<br/>Consent checked<br/>hash: c91e"]
     P2 --> P3["Page 3 (secretly edited)<br/>prev: c91e<br/>View record changed<br/>hash: 5d3a → e04b"]
     P3 --> P4["Page 4<br/>prev: 5d3a ≠ e04b ❌<br/>Alert sent<br/>hash: 88b0"]
-    style P3 fill:#fbebeb,stroke:#d33
-    style P4 stroke:#e0a000
+    style P3 stroke:#e5534b,stroke-width:3px
+    style P4 stroke:#d4a72c,stroke-width:2px
 ```
 
 *(Hash values are illustrative.)*
@@ -60,7 +60,7 @@ The hash chain can be added to any ordinary database. **The part that only block
 
 ### 2.2 What Seamspace has to protect
 
-Our most valuable data is **students' emotional records**: private stories (journals), their SEL-based AI analysis, distress signals from private posts that alert teachers, and consent and view logs. The edu product is used in K-12 schools today, and we are preparing to enter the US school market.
+Our most valuable data is **students' emotional records**: private stories (journals), their SEL-based AI analysis, distress signals from private posts that alert teachers, and consent and view logs. The edu product is used in K-12 schools, so rules for children's and students' data apply. That includes US rules for any service offered to US schools.
 
 The six threats to this data:
 
@@ -75,11 +75,11 @@ The six threats to this data:
 
 | Threat | Does blockchain help? | Why | What actually helps |
 | :--- | :---: | :--- | :--- |
-| 1. External breach | ❌ makes it worse | More nodes hold copies, so there are more places to leak | Encryption at rest, data minimization, network controls (Cloudflare, firewall) |
+| 1. External breach | ❌ (worse if content goes on-chain) | It adds no confidentiality, and anything on-chain is copied to every node | Encryption at rest, data minimization, network controls (Cloudflare, firewall) |
 | 2. Account takeover | ❌ | Requests from a stolen account are logged as "valid" | Teacher MFA, token expiry, unusual login detection |
 | 3. Insider misuse | △ after the fact | Cannot stop the viewing; only records that it happened | Role-based access, view consent checkbox, server-side access logs |
 | 4. Record tampering | ✅ | The hash chain exposes edits | Hash-chained audit log (Section 3), **no blockchain needed** |
-| 5. Service outage | ❌ | Consensus is slow, and we still need the main DB anyway | Backups, monitoring, automated redeploys |
+| 5. Service outage | ❌ | Only the ledger is replicated. The app, the main DB, and the content still run on our servers | Backups, monitoring, automated redeploys |
 | 6. Failure to delete | ❌ direct conflict | It is built to be undeletable | Retention periods, a deletion API, a school request process |
 
 In one line: Seamspace's real problem is **"who can *see* the records"**, not "who can *change* them". Blockchain answers the second question.
@@ -88,19 +88,19 @@ In one line: Seamspace's real problem is **"who can *see* the records"**, not "w
 
 1. **It conflicts with deletion duties.** This is the biggest reason.
    * **US COPPA:** The amended rule took effect on 2025-06-23, with full compliance required from 2026-04-22. It **prohibits keeping data from children under 13 indefinitely** and requires a written policy with retention periods and deletion triggers.
-   * **US FERPA:** For a school to share student data with a vendor, the school must be able to **direct how the vendor keeps and deletes it**. Many state laws also require deletion on request or at contract end.
-   * **EU GDPR:** The clash between the right to erasure (Article 17) and blockchain immutability is a long-running debate. EDPB Guidelines 02/2025 recommend keeping personal data **off-chain**.
-   * **Korea PIPA:** A 2022 amendment to the Enforcement Decree lets irreversible anonymization count as deletion when permanent deletion is technically very hard. That exception is Korea-specific, and free-text emotional journals are hard to anonymize.
+   * **US FERPA:** For a school to share student data with a vendor, the school must be able to **direct how the vendor keeps and deletes it**. FERPA itself sets no deletion deadline. Deletion comes from the school's instructions, the contract, and state laws, many of which require deletion on request or at contract end.
+   * **EU GDPR:** The clash between the right to erasure (Article 17) and blockchain immutability is a long-running debate. EDPB Guidelines 02/2025 (final version adopted 2026-07-07) say storing personal data on-chain is generally **not advisable**, and that technical impossibility does not excuse non-compliance.
+   * **Korea PIPA:** A 2022 amendment to the Enforcement Decree lets irreversible anonymization count as deletion when permanent deletion is technically very hard. That is a Korean rule and does not carry over to US school contracts, and free-text emotional journals are hard to anonymize.
 
    In US school procurement, "storage that can never be deleted" is not a selling point. **It is something we would have to explain away in contract review.**
 
-2. **"Only the hash on-chain" still leaves problems.** The standard workaround is to keep the content in our DB and put only its hash on-chain. But a hash tied to a specific student or post can still count as personal data. Short entries like "feeling down today" can be guessed by hashing likely candidates. And all we gain is tamper evidence, which Section 3 delivers without a chain.
+2. **"Only the hash on-chain" still leaves problems.** The standard workaround is to keep the content in our DB and put only its hash on-chain. But the EDPB treats a hash of personal data as personal data too. A plain (unsalted) hash of a short entry like "feeling down today" can be guessed by hashing likely candidates. A keyed or salted hash, with the key deleted on request, reduces this, but it adds key management. And all we gain is tamper evidence, which Section 3 delivers without a chain.
 
 3. **Decentralization means nothing for us.** In practice, one party writes Seamspace records: our server. If we run every node of a private chain ourselves, we can still rewrite it whenever we want. **It becomes a slow, expensive database.** Public chains add fees and latency, and connecting student data to a public network is far harder to justify.
 
 4. **Key management comes back to the center.** On a blockchain, a lost key cannot be recovered. We cannot hand keys to elementary school students, so our server would hold them. At that point, users must trust our server again, which is exactly where we are today.
 
-5. **Market signal.** AWS ended its centrally managed ledger database, **QLDB, on 2025-07-31** and pointed audit use cases to Aurora PostgreSQL with audit logging. Demand for "an immutable ledger" as a product was small.
+5. **A side note, not proof.** AWS ended its ledger database, **QLDB, on 2025-07-31**. QLDB was a centralized ledger, not a blockchain, and AWS did not give low demand as the reason. What it does show: AWS's own suggested replacement for audit use cases is an ordinary relational database (Aurora PostgreSQL) with audit logging.
 
 ---
 
@@ -148,28 +148,33 @@ def append_audit(actor_id, action, target_id):
 
 In production, add a lock so two rows cannot be appended at the same moment. Verification is one batch job that recomputes the hashes from the first row and compares them.
 
+**The log has the same deletion tension in miniature.** IDs are personal data too (COPPA counts persistent identifiers). So use an internal pseudonymous ID, delete the ID-to-student mapping when a deletion request comes in, and close the log in periods (for example, yearly). An old period can then be dropped under the retention policy while its final hash is kept.
+
 ### 3.3 Alternatives considered
 
 | Option | Tamper evidence | Can delete student data | Cost | Verdict |
 | :--- | :---: | :---: | :---: | :--- |
 | Public blockchain | ✅ | ❌ | Fees + latency | Rejected |
 | Private blockchain (we run all nodes) | △ we can still rewrite | ❌ | High | Rejected |
-| Hash-chained audit table + outside witness | ✅ | ✅ (logs hold IDs only) | One table + one batch job | **Chosen** |
-| Ready-made tools (pgAudit, Azure SQL Ledger, immudb, ScalarDL) | ✅ | ✅ | Depends | Revisit if we outgrow the table |
+| Hash-chained audit table + outside witness | ✅ | ✅ content stays deletable; the log needs its own retention plan | One table + one batch job | **Chosen** |
+| Ready-made ledger tools (Azure SQL Ledger, immudb, ScalarDL) | ✅ | ✅ | Depends | Revisit if we outgrow the table |
+
+*(pgAudit gives detailed audit logging for PostgreSQL, but no cryptographic tamper evidence by itself.)*
 
 ### 3.4 This is how Certificate Transparency works
 
-This links to the certificates and HTTPS session. **Certificate Transparency (CT)** logs every TLS certificate that certificate authorities issue in an append-only log. It uses a Merkle tree, a tree of hashes, so anyone can detect tampering. Browsers and auditors verify the log, and **no blockchain is involved**. Internet-scale security infrastructure already solves tamper evidence this way.
+This links to the certificates and HTTPS session. **Certificate Transparency (CT)** records publicly trusted TLS certificates in append-only logs (major browsers require it). It uses a Merkle tree, a tree of hashes, so anyone can detect tampering. Browsers check that a certificate was logged, independent monitors audit the logs, and **no blockchain is involved**. Internet-scale security infrastructure already solves tamper evidence this way.
 
-### 3.5 The one place worth exploring: SEL certification
+### 3.5 The one place worth exploring: certificates and credentials
 
-The company plans to issue an SEL certification. It is nearly the only Seamspace data that **outside parties must verify**. There is the issuer (us), the holder, and the verifier (a school or employer), and the verifier wants to check authenticity without asking our server.
+Suppose an education service issues certificates, for example for completing a course. That is the rare kind of data that **outside parties must verify**. There is the issuer (us), the holder, and the verifier (a school or employer), and the verifier wants to check authenticity on its own, not just take our website's word for it.
 
 * **Open Badges 3.0**, the education standard for digital credentials, follows the W3C Verifiable Credentials model and is verified by the **issuer's digital signature**.
 * Some vendors add a blockchain layer on top, but the standard does not require one.
 * With a single issuer, there is no need for multi-party consensus. A signature is enough.
+* The verifier still needs our public key, and a revocation list if we ever revoke credentials, so we must host those reliably.
 
-Suggestion: put **Open Badges 3.0 signed credentials** on the checklist when we design the certification system. If "blockchain credentials" is wanted as a marketing phrase, treat that as a branding decision, not a security one.
+Suggestion: when designing any credential system, put **Open Badges 3.0 signed credentials** on the checklist. If "blockchain credentials" is wanted as a marketing phrase, treat that as a branding decision, not a security one.
 
 ---
 
@@ -177,11 +182,11 @@ Suggestion: put **Open Badges 3.0 signed credentials** on the checklist when we 
 
 | Area | Recommendation | Reason |
 | :--- | :--- | :--- |
-| Student records | Do not use blockchain | Conflicts with COPPA/FERPA deletion duties; increases leak surface |
+| Student records | Do not use blockchain | Conflicts with retention and deletion requirements (COPPA, school contracts); adds no confidentiality |
 | View / consent / alert logs | Hash-chained audit log + outside witness | Tamper evidence for the cost of one table |
-| SEL certification | Consider Open Badges 3.0 signed credentials | The only place third-party verification is needed; signatures suffice |
+| Certificates / credentials | Consider Open Badges 3.0 signed credentials | Third-party verification is needed here; signatures suffice |
 
-* **Security priority is still preventing leaks.** Encryption at rest, MFA for teacher accounts, and a retention policy come before anything blockchain-related.
+* **For a service like this, preventing leaks comes first.** Standard controls such as encryption at rest, multi-factor authentication, and a clear retention policy do more for security than a blockchain would.
 * **Before saying "use blockchain", name the parties who distrust each other.** If you cannot, you need a database with good access controls.
 * **Pitfalls:** never write content or raw personal data into the audit log, only IDs and actions. Decide the log's own retention period too. "Append-only" does not mean "keep forever".
 
@@ -197,7 +202,7 @@ Suggestion: put **Open Badges 3.0 signed credentials** on the checklist when we 
 * **Off-chain:** Data stored outside the blockchain, usually with only a hash or pointer stored on-chain.
 * **Merkle tree:** A tree of hashes in which each parent is the hash of its children. It allows efficient proof that a record is included in a log and that the log only grew.
 * **Certificate Transparency (CT):** Public, append-only logs of issued TLS certificates, built on Merkle trees, that anyone can audit.
-* **Right to erasure:** The legal right to have one's personal data deleted (GDPR Art. 17). COPPA and FERPA set similar deletion duties for children's and student data in the US.
+* **Right to erasure:** The legal right to have one's personal data deleted (GDPR Art. 17). In the US, COPPA limits how long children's data may be kept, and schools direct deletion of student data through contracts under FERPA and state laws.
 * **Open Badges 3.0 / Verifiable Credentials:** Standards for digital credentials that anyone can verify through the issuer's cryptographic signature.
 
 ### FAQ
@@ -205,7 +210,7 @@ Suggestion: put **Open Badges 3.0 signed credentials** on the checklist when we 
 * **Q. Isn't blockchain "unhackable"? Wouldn't it protect our data?**
   A. It protects the *history* from silent rewrites, not the *content* from being read. A breach of our servers or a stolen account is unaffected, and more copies mean more exposure.
 * **Q. What if we encrypt the data and put it on-chain?**
-  A. Encrypted data is still personal data, and it can never be removed. If the key leaks or encryption weakens years later, it is exposed forever. Deleting the key ("crypto-shredding") is a possible workaround, but it is a legal gray area to defend in contract review.
+  A. Encrypted data is still personal data, and it can never be removed. If the key leaks or encryption weakens years later, it is exposed forever. Deleting the key ("crypto-shredding") is a possible workaround, and the EDPB lists it as one approach in the EU. In a US school contract, we would still have to explain why undeletable ciphertext counts as deleted.
 * **Q. Why not a private chain like Hyperledger?**
   A. If we run every node, we can still rewrite it. We pay blockchain's cost without its main benefit.
 * **Q. Couldn't a malicious admin rewrite the whole audit table, hashes included?**
@@ -219,7 +224,8 @@ Suggestion: put **Open Badges 3.0 signed credentials** on the checklist when we 
 
 * [FERPA vs COPPA Compliance: A Practical Guide to Student Data Privacy in 2026 (PrivacyLawMap)](https://privacylawmap.com/blog/ferpa-vs-coppa-compliance-student-data-privacy-guide)
 * [FERPA's school official exception and deletion control (CDT)](https://cdt.org/?p=12827)
-* [Public consultation response to EDPB Guidelines 02/2025 on blockchain (EDPB)](https://www.edpb.europa.eu/sites/default/files/webform/public_consultation_reply/final_fireblocks-consultation-response-to-edpb-guidelines.pdf)
+* [EDPB Guidelines 02/2025 on processing of personal data through blockchain technologies, v2.0](https://www.edpb.europa.eu/system/files/2026-07/edpb_guidelines_202502_blockchain_v2_en.pdf)
+* [FTC finalizes changes to COPPA (DLA Piper)](https://www.dlapiper.com/en/insights/publications/2025/01/ftc-finalizes-changes-to-coppa)
 * [Korea PIPA Enforcement Decree amendment on deletion for blockchain (Newsis, KR)](https://www.newsis.com/view/NISX20220711_0001939142)
 * [AWS discontinues Amazon QLDB (InfoQ)](https://www.infoq.com/news/2024/07/aws-kill-qldb)
 * [Replace Amazon QLDB with Amazon Aurora PostgreSQL for audit use cases (AWS)](https://aws.amazon.com/blogs/database/replace-amazon-qldb-with-amazon-aurora-postgresql-for-audit-use-cases/)
