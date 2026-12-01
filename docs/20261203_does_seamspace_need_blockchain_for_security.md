@@ -39,16 +39,7 @@ Blockchain combines two ideas. Picture the **guestbook** at the front desk of ou
 2. **Distributed consensus: many buildings each keep a copy of the guestbook.**
    Even if someone rewrites every page from page 3 onward, their copy no longer matches everyone else's. A new page is only added when the network accepts it under its consensus rules.
 
-```mermaid
-flowchart LR
-    P1["Page 1<br/>prev: 0000<br/>Teacher A opened alert<br/>hash: 7f2a"] --> P2["Page 2<br/>prev: 7f2a<br/>Consent checked<br/>hash: c91e"]
-    P2 --> P3["Page 3 (secretly edited)<br/>prev: c91e<br/>View record changed<br/>hash: 5d3a → e04b"]
-    P3 --> P4["Page 4<br/>prev: 5d3a ≠ e04b ❌<br/>Alert sent<br/>hash: 88b0"]
-    style P3 stroke:#e5534b,stroke-width:3px
-    style P4 stroke:#d4a72c,stroke-width:2px
-```
-
-*(Hash values are illustrative.)*
+![Hash chain: editing page 3 changes its hash, which no longer matches the previous hash stored on page 4](../assets/20261203_hash_chain.svg)
 
 The hash chain can be added to any ordinary database. **The part that only blockchain provides is the second idea: several parties that do not trust each other sharing one record with no central administrator.**
 
@@ -119,13 +110,7 @@ Journal text never goes into the log. We only record **who did what, and when**:
 
 ### 3.2 Three steps
 
-```mermaid
-flowchart LR
-    A["App server"] -->|"1. INSERT only<br/>(no UPDATE/DELETE)"| L[("audit_log<br/>prev_hash + hash")]
-    L -->|"2. Nightly batch<br/>re-computes the chain"| V{"Chain valid?"}
-    V -->|yes| W["3. Latest hash →<br/>outside witness<br/>(locked bucket / Git repo)"]
-    V -->|no| X["Alert: tampering detected"]
-```
+![Hash-chained audit log in three steps: insert-only table, nightly chain check, latest hash sent to an outside witness](../assets/20261203_audit_log_flow.svg)
 
 1. **Each row stores the previous row's hash.** `hash = SHA256(prev_hash + body)`. Editing one row breaks every row after it.
 2. **Remove the ability to edit.** The app's DB account gets INSERT on the audit table, but not UPDATE or DELETE.
