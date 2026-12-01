@@ -19,6 +19,7 @@ For learning-note style talks, see the [learning note template](./docs/template_
 | 2026-11-20 | Sujee Cho | Multilingual OTA & White-Labeling Architecture in Global Services | [🔗](./docs/20261120_multilingual_ota_white_labeling_architecture_in_global_services.md) | - |
 | 2026-11-25 | Olivia Lee | Inside the Server: Ports, localhost, and Redis | [🔗](./docs/20261125_inside_the_server_ports_localhost_redis.md) | - |
 | 2026-11-25 | Sujee Cho | Dissecting Python `dict` & The Two Faces of Hash | [🔗](./docs/20261125_dissecting_python_dict_the_two_faces_of_hash.md) | [example1](./examples/20261125_01_realworld_hash_demo.py), [example2](./examples/20261125_02_mini_hash_table.py) |
+| 2026-12-03 | Olivia Lee | Does Seamspace Need Blockchain for Security? | [🔗](./docs/20261203_does_seamspace_need_blockchain_for_security.md) | - |
 
 ---
 
