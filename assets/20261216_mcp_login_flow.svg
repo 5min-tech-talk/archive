@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850" role="img" aria-label="The MCP server only checks tokens; the authorization server signs users in and issues them">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59636e"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0969da"/></marker></defs>
+<rect x="1" y="1" width="1198" height="848" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<text x="45" y="48" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#1f2328" text-anchor="start">The MCP server only checks tokens; the authorization server signs users in and issues them</text>
+<text x="45" y="76" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#59636e" text-anchor="start">Simplified: the metadata fetch and the client registration step are left out.</text>
+<line x1="150" y1="180" x2="150" y2="800" stroke="#d0d7de" stroke-width="2" stroke-dasharray="6 6"/>
+<line x1="450" y1="180" x2="450" y2="800" stroke="#d0d7de" stroke-width="2" stroke-dasharray="6 6"/>
+<line x1="750" y1="180" x2="750" y2="800" stroke="#d0d7de" stroke-width="2" stroke-dasharray="6 6"/>
+<line x1="1050" y1="180" x2="1050" y2="800" stroke="#d0d7de" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="32.0" y="110" width="236" height="70" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<text x="150" y="140" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">User's browser</text>
+<text x="150" y="163" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">the person signing in</text>
+<rect x="332.0" y="110" width="236" height="70" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<text x="450" y="140" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">MCP client</text>
+<text x="450" y="163" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">e.g. Claude</text>
+<rect x="632.0" y="110" width="236" height="70" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<text x="750" y="140" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">MCP server</text>
+<text x="750" y="163" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">checks tokens only</text>
+<rect x="932.0" y="110" width="236" height="70" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="3"/>
+<text x="1050" y="140" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Authorization server</text>
+<text x="1050" y="163" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">sign-in and token issuing</text>
+<path d="M450 236H747" fill="none" stroke="#59636e" stroke-width="2" marker-end="url(#a)"/>
+<text x="600.0" y="224" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">1. Request without a token</text>
+<path d="M750 300H453" fill="none" stroke="#59636e" stroke-width="2" marker-end="url(#a)"/>
+<text x="600.0" y="288" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">2. 401 + where the metadata is</text>
+<path d="M450 364H1047" fill="none" stroke="#59636e" stroke-width="2" marker-end="url(#a)"/>
+<text x="600.0" y="352" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">3. Fetch auth server settings</text>
+<path d="M450 428H153" fill="none" stroke="#59636e" stroke-width="2" marker-end="url(#a)"/>
+<text x="300.0" y="416" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">4. Open the sign-in page</text>
+<path d="M150 492H1047" fill="none" stroke="#0969da" stroke-width="3" marker-end="url(#b)"/>
+<text x="300.0" y="480" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#1f2328" text-anchor="middle">5. Sign in and consent</text>
+<text x="900.0" y="480" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">the service's own sign-in page</text>
+<path d="M1050 556H453" fill="none" stroke="#59636e" stroke-width="2" marker-end="url(#a)"/>
+<text x="900.0" y="544" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#1f2328" text-anchor="middle">6. Authorization code (via browser)</text>
+<path d="M450 620H1047" fill="none" stroke="#59636e" stroke-width="2" marker-end="url(#a)"/>
+<text x="900.0" y="608" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">7. Exchange code for a token</text>
+<path d="M450 684H747" fill="none" stroke="#59636e" stroke-width="2" marker-end="url(#a)"/>
+<text x="600.0" y="672" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">8. Tool call with the token</text>
+<path d="M750 748H453" fill="none" stroke="#59636e" stroke-width="2" marker-end="url(#a)"/>
+<text x="600.0" y="736" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">9. Check the token, then respond</text>
+</svg>
