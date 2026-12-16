@@ -23,6 +23,7 @@ For learning-note style talks, see the [learning note template](./docs/template_
 | 2026-12-03 | Olivia Lee | When Do We Need Blockchain? | [🔗](./docs/20261203_when_do_we_need_blockchain.md) | - |
 | 2026-12-09 | Sujee Cho | Designing for Backward Compatibility and Practical Scalability | [🔗](./docs/20261209_backward_compatibility.md) | - |
 | 2026-12-09 | Olivia Lee | Certificates and HTTPS: What the Padlock Actually Proves | [🔗](./docs/20261209_certificates_and_https.md) | - |
+| 2026-12-16 | Olivia Lee | MCP Login: The Standard Flow, and What a Sensitive-Data Service Must Add | [🔗](./docs/20261216_mcp_login_standard_flow_and_sensitive_data.md) | - |
 
 ---
 
