@@ -26,6 +26,7 @@ For learning-note style talks, see the [learning note template](./docs/template_
 | 2026-12-16 | Olivia Lee | MCP Login: The Standard Flow, and What a Sensitive-Data Service Must Add | [🔗](./docs/20261216_mcp_login_standard_flow_and_sensitive_data.md) | - |
 | 2026-12-16 | Sujee Cho | Practical Architecture of AuthN/AuthZ and Token Security (Part 1) | [🔗](./docs/20261216_practical_architecture_of_authn_authz_and_token_security_part_1.md) | - |
 | 2026-12-23 | Sujee Cho | External Service Integration & MCP (AI Agent) Security Architecture (Part 2) | [🔗](./docs/20261223_external_service_integration_mcp_ai_agent_security_architecture_part_2.md) | - |
+| 2026-12-23 | Olivia Lee | Docker: Shipping the Environment, Not Just the Code | [🔗](./docs/20261223_docker_shipping_the_environment.md) | - |
 
 ---
 
