@@ -24,6 +24,8 @@ For learning-note style talks, see the [learning note template](./docs/template_
 | 2026-12-09 | Sujee Cho | Designing for Backward Compatibility and Practical Scalability | [🔗](./docs/20261209_backward_compatibility.md) | - |
 | 2026-12-09 | Olivia Lee | Certificates and HTTPS: What the Padlock Actually Proves | [🔗](./docs/20261209_certificates_and_https.md) | - |
 | 2026-12-16 | Olivia Lee | MCP Login: The Standard Flow, and What a Sensitive-Data Service Must Add | [🔗](./docs/20261216_mcp_login_standard_flow_and_sensitive_data.md) | - |
+| 2026-12-16 | Sujee Cho | Practical Architecture of AuthN/AuthZ and Token Security (Part 1) | [🔗](./docs/20261216_practical_architecture_of_authn_authz_and_token_security_part_1.md) | - |
+| 2026-12-23 | Sujee Cho | External Service Integration & MCP (AI Agent) Security Architecture (Part 2) | [🔗](./docs/20261223_external_service_integration_mcp_ai_agent_security_architecture_part_2.md) | - |
 
 ---
 
